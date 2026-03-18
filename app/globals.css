@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 98%;
+  --foreground: 220 15% 18%;
+  --border: 220 10% 90%;
+  --muted: 220 10% 94%;
+  --muted-foreground: 220 10% 42%;
+  --primary: 220 70% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 10% 92%;
+  --secondary-foreground: 220 15% 25%;
+  --accent: 220 20% 94%;
+  --accent-foreground: 220 15% 25%;
+  --destructive: 0 72% 51%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 220 15% 10%;
+    --foreground: 220 10% 96%;
+    --border: 220 12% 20%;
+    --muted: 220 12% 16%;
+    --muted-foreground: 220 10% 60%;
+    --primary: 220 70% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 12% 18%;
+    --secondary-foreground: 220 10% 90%;
+    --accent: 220 12% 18%;
+    --accent-foreground: 220 10% 90%;
+    --destructive: 0 62% 50%;
+  }
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-border bg-background shadow-sm;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80;
+  }
+  .btn-ghost {
+    @apply btn hover:bg-accent hover:text-accent-foreground;
+  }
+  .input {
+    @apply w-full rounded-lg border border-border bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0;
+  }
+  .label {
+    @apply text-sm font-medium text-foreground;
+  }
+}
