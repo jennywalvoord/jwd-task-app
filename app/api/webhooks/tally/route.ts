@@ -12,6 +12,9 @@ import { notifyNewRequest } from "@/lib/integrations/email/notifications";
  */
 export async function POST(request: Request) {
   const rawBody = await request.text();
+  console.log("🔥 WEBHOOK HIT");
+  console.log("Headers:", Object.fromEntries(request.headers.entries()));
+  console.log("Raw body:", rawBody);
   if (!verifyTallyWebhookSecret(request, rawBody)) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
   }
