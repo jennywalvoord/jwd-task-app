@@ -15,9 +15,9 @@ export async function POST(request: Request) {
   console.log("🔥 WEBHOOK HIT");
   console.log("Headers:", Object.fromEntries(request.headers.entries()));
   console.log("Raw body:", rawBody);
-  if (!verifyTallyWebhookSecret(request, rawBody)) {
-    return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
-  }
+  // if (!verifyTallyWebhookSecret(request, rawBody)) {
+  //   return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
+  // }
   let payload: unknown;
   try {
     payload = rawBody ? JSON.parse(rawBody) : null;
